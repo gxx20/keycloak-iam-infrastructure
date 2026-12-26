@@ -29,6 +29,20 @@ services:
       KC_BOOTSTRAP_ADMIN_USERNAME: lab-admin
       KC_BOOTSTRAP_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Mot de passe requis}
       KC_HEALTH_ENABLED: "true"
+  app-a:
+    build: ./app
+    environment:
+      CLIENT: app-a
+      PORT: "8081"
+    ports:
+      - "127.0.0.1:8081:8000"
+  app-b:
+    build: ./app
+    environment:
+      CLIENT: app-b
+      PORT: "8082"
+    ports:
+      - "127.0.0.1:8082:8000"
 volumes:
   donnees:
 networks:

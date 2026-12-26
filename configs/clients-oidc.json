@@ -1,0 +1,82 @@
+{
+  "clients": [
+    {
+      "clientId": "app-a",
+      "name": "Application A",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://127.0.0.1:8081",
+      "baseUrl": "http://127.0.0.1:8081/",
+      "redirectUris": [
+        "http://127.0.0.1:8081/callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:8081/"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "Roles du laboratoire",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "lab_roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "app-b",
+      "name": "Application B",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://127.0.0.1:8082",
+      "baseUrl": "http://127.0.0.1:8082/",
+      "redirectUris": [
+        "http://127.0.0.1:8082/callback"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://127.0.0.1:8082/"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "Roles du laboratoire",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "lab_roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ]
+}
