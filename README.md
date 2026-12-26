@@ -1,6 +1,10 @@
 # Gestion centralisée des accès avec Keycloak
 
-Deux portails internes partagent la connexion d’un salarié. Sur le premier, Alice peut ouvrir l’espace administration. Clara, pourtant authentifiée par le même serveur, reçoit une réponse HTTP 403 sur cette page. Ce laboratoire reproduit cette différence entre authentification et autorisation avec trois profils fictifs.
+J’ai réalisé ce laboratoire pour vérifier qu’un utilisateur peut passer d’une application à l’autre sans ressaisir son mot de passe, tout en conservant les droits associés à son métier. J’ai testé trois profils fictifs sur deux portails reliés à Keycloak.
+
+## Choix techniques
+
+J’ai utilisé deux instances du même portail avec des clients OpenID Connect distincts. Je pouvais ainsi vérifier le SSO entre deux applications qui possèdent chacune leur propre session. Pour gérer les droits, j’ai associé chaque rôle à un groupe dans Keycloak. L’attribution des droits d’un salarié dépend donc de son groupe.
 
 ## Architecture
 
@@ -118,6 +122,12 @@ Pour reproduire le dernier contrôle, réactiver les trois comptes puis exécute
 ![Affectations conservées après redémarrage](screenshots/13-validation-persistance.png)
 
 </details>
+
+## Bilan personnel
+
+Le cas de Clara m’a permis de distinguer deux causes de refus. Avec son compte actif, Clara pouvait se connecter, mais le portail lui refusait l’accès à l’administration avec un statut HTTP 403. Après avoir désactivé son compte, j’ai retrouvé le motif `user_disabled` dans le journal de Keycloak. Pour diagnostiquer un refus, je sais désormais où chercher selon que l’utilisateur a pu ouvrir une session ou non.
+
+J’ai aussi automatisé la comparaison des groupes et des rôles avant et après le redémarrage des quatre conteneurs. Les trois comptes ont conservé leurs affectations.
 
 ## Limites
 
