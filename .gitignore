@@ -1,0 +1,14 @@
+.env*
+!.env.example
+secrets/
+*.key
+*.pem
+*.pfx
+*.log
+*.har
+*.dump
+*.sql
+*.zip
+*export*.json
+screenshots/*
+!screenshots/.gitkeep
