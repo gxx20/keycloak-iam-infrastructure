@@ -1,0 +1,73 @@
+{
+  "realm": "entreprise-lab",
+  "enabled": true,
+  "registrationAllowed": false,
+  "passwordPolicy": "length(14) and notUsername",
+  "eventsEnabled": true,
+  "eventsExpiration": 604800,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin"
+      },
+      {
+        "name": "manager"
+      },
+      {
+        "name": "employee"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Informatique",
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "name": "Ressources humaines",
+      "realmRoles": [
+        "manager"
+      ]
+    },
+    {
+      "name": "Utilisateurs",
+      "realmRoles": [
+        "employee"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "groups": [
+        "/Informatique"
+      ],
+      "enabled": true,
+      "firstName": "Alice",
+      "lastName": "Martin",
+      "email": "alice.martin@example.test",
+      "username": "alice.martin"
+    },
+    {
+      "groups": [
+        "/Ressources humaines"
+      ],
+      "enabled": true,
+      "firstName": "Bruno",
+      "lastName": "Bernard",
+      "email": "bruno.bernard@example.test",
+      "username": "bruno.bernard"
+    },
+    {
+      "groups": [
+        "/Utilisateurs"
+      ],
+      "enabled": true,
+      "firstName": "Clara",
+      "lastName": "Durand",
+      "email": "clara.durand@example.test",
+      "username": "clara.durand"
+    }
+  ]
+}
