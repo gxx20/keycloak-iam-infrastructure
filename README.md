@@ -41,6 +41,28 @@ rtk proxy docker compose ps
 4. Dans le realm **entreprise-lab**, ouvrir **Realm settings → Action → Partial import**. Importer [clients-oidc.json](configs/clients-oidc.json), sélectionner les clients et ignorer les doublons.
 5. Pour Alice, ajouter **Configure OTP** dans les actions requises et enregistrer. À la prochaine connexion, scanner le QR code sur le téléphone et valider le premier code. Garder les données d’enrôlement privées.
 
+<details>
+<summary>Déploiement et console</summary>
+
+![Démarrage initial de Keycloak et PostgreSQL](screenshots/01-conteneurs-docker.png)
+
+![Console du realm master](screenshots/02-console-keycloak.png)
+
+![Activation du realm entreprise-lab](screenshots/03-configuration-realm.png)
+
+</details>
+
+<details>
+<summary>Comptes, groupes et clients</summary>
+
+![Trois comptes fictifs](screenshots/04-utilisateurs.png)
+
+![Rôle admin attribué au groupe Informatique](screenshots/05-groupes-et-roles.png)
+
+![Clients OpenID Connect des deux portails](screenshots/06-clients-oidc.png)
+
+</details>
+
 ## Connexion et droits
 
 Dans une fenêtre privée, ouvrir [A](http://127.0.0.1:8081), puis [B](http://127.0.0.1:8082) dans un autre onglet. Cliquer sur le bouton de connexion de chaque portail. La session Keycloak ouverte sur A permet à B de recevoir son propre code sans redemander les identifiants.
@@ -55,6 +77,26 @@ Chaque client utilise le flux Authorization Code avec PKCE S256 et une URI de re
 
 Le portail vérifie le rôle côté serveur à chaque demande. Le rôle `admin` du laboratoire ne confère aucun privilège d’administration sur la console Keycloak.
 
+<details>
+<summary>Connexion aux deux portails et second facteur</summary>
+
+![Alice sur le portail A](screenshots/07-authentification-application-a.png)
+
+![Même identité sur le portail B](screenshots/08-sso-application-b.png)
+
+![Demande du second facteur pour Alice](screenshots/09-authentification-mfa.png)
+
+</details>
+
+<details>
+<summary>Accès à la même page selon le rôle</summary>
+
+![Administration autorisée pour Alice](screenshots/10-acces-autorise.png)
+
+![Administration refusée pour Clara](screenshots/11-acces-refuse.png)
+
+</details>
+
 ## Résultats
 
 | Scénario | Observation |
@@ -67,6 +109,15 @@ Le portail vérifie le rôle côté serveur à chaque demande. Le rôle `admin` 
 | Redémarrage | Les trois comptes actifs ont conservé leurs groupes et leurs rôles après arrêt et relance des quatre conteneurs. |
 
 Pour reproduire le dernier contrôle, réactiver les trois comptes puis exécuter `./scripts/Test-Persistance.ps1` dans PowerShell. Le script interroge PostgreSQL en lecture seule et vérifie la disponibilité du service de découverte OIDC. Il interrompt les services du laboratoire pendant le test. La restauration après perte du volume reste à tester.
+
+<details>
+<summary>Journal des connexions et contrôle de persistance</summary>
+
+![Échec de connexion du compte désactivé](screenshots/12-evenements-authentification.png)
+
+![Affectations conservées après redémarrage](screenshots/13-validation-persistance.png)
+
+</details>
 
 ## Limites
 
