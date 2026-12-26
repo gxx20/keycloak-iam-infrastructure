@@ -23,7 +23,7 @@ Docker Compose lance deux instances du même portail Python avec Waitress et Aut
 
 ## Installation sous Windows
 
-Prévoir Docker Desktop en mode Linux, Docker Compose, PowerShell, RTK et une application TOTP sur téléphone. Libérer les ports 8080 à 8082. Depuis la racine du dépôt, initialiser les secrets une seule fois sur une installation neuve.
+Prévoir Docker Desktop en mode Linux, Docker Compose, PowerShell et une application TOTP sur téléphone. Libérer les ports 8080 à 8082. Depuis la racine du dépôt, initialiser les secrets une seule fois sur une installation neuve.
 
 ```powershell
 if (Test-Path .env) { throw 'Fichier .env déjà présent' }
@@ -34,9 +34,9 @@ $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
     "$_=" + [Convert]::ToBase64String($b)
 } | Set-Content .env -Encoding ascii
 $rng.Dispose()
-rtk proxy docker compose config --quiet
-rtk proxy docker compose up -d --build
-rtk proxy docker compose ps
+docker compose config --quiet
+docker compose up -d --build
+docker compose ps
 ```
 
 1. Ouvrir la [console locale](http://127.0.0.1:8080/admin/) avec le compte initial `lab-admin` et la valeur de `ADMIN_PASSWORD` dans le fichier local privé.

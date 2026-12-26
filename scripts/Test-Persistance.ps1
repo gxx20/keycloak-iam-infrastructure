@@ -11,7 +11,7 @@ JOIN keycloak_role k ON k.id=a.role_id
 WHERE r.name='entreprise-lab' AND k.client_role=false
 ORDER BY u.username,k.name;
 "@
-    $rows = $query | rtk proxy docker compose exec -T postgres psql -XAt -v ON_ERROR_STOP=1 -U keycloak -d keycloak
+    $rows = $query | docker compose exec -T postgres psql -XAt -v ON_ERROR_STOP=1 -U keycloak -d keycloak
     if ($LASTEXITCODE -ne 0) { throw 'Lecture PostgreSQL impossible.' }
     return $rows
 }
@@ -33,9 +33,9 @@ if (($before -join ';') -cne ($expected -join ';')) {
     throw 'Etat initial inattendu. Verifier les comptes actifs et les affectations. Aucun redemarrage.'
 }
 Write-Host 'entreprise-lab | Avant : 3 comptes actifs et affectations conformes'
-rtk proxy docker compose stop app-a app-b keycloak postgres
+docker compose stop app-a app-b keycloak postgres
 if ($LASTEXITCODE -ne 0) { throw 'Arret incomplet.' }
-rtk proxy docker compose start
+docker compose start
 if ($LASTEXITCODE -ne 0) { throw 'Demarrage incomplet.' }
 Wait-Lab
 $after = @(Get-LabState)
